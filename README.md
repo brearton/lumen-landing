@@ -58,12 +58,19 @@ Open http://localhost:3001 — static site + API together.
 
 ## Publish on the internet
 
-### Option A — Render (free tier friendly)
+### Option A — Render (recommended, free tier)
 
-1. Push this project to GitHub.
-2. In [Render](https://render.com): **New → Blueprint** (uses `render.yaml`), or **Web Service → Docker**.
-3. Confirm env: `NODE_ENV=production`, `DATA_DIR=/data`, strong `ADMIN_API_KEY`.
+**Repo:** https://github.com/brearton/lumen-landing  
+
+**One-click deploy:**  
+https://render.com/deploy?repo=https://github.com/brearton/lumen-landing
+
+Or manually:
+1. Sign up / log in at [render.com](https://render.com) (GitHub login is fine).
+2. **New → Blueprint** → select `brearton/lumen-landing`, or **New → Web Service** → connect that repo.
+3. Use settings from `render.yaml` (build `npm install && npm run build`, start `npm start`).
 4. Deploy. Health check: `/api/health`.
+5. Open the `*.onrender.com` URL Render gives you.
 
 ### Option B — Fly.io
 
