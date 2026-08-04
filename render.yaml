@@ -1,0 +1,19 @@
+# Deploy on Render: https://render.com/deploy
+services:
+  - type: web
+    name: lumen-landing
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "10000"
+      - key: DATA_DIR
+        value: ./data
+      - key: ADMIN_API_KEY
+        generateValue: true
